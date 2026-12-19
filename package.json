@@ -1,0 +1,26 @@
+{
+  "name": "saig-15",
+  "version": "1.0.0",
+  "private": true,
+  "description": "需求匹配与派单",
+  "scripts": {
+    "dev": "next dev -p 3115 -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -p 3115 -H 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3"
+  }
+}
