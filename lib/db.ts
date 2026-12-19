@@ -1,3 +1,4 @@
+import { syncSqliteSnapshot } from "./sqlite-store";
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -50,6 +51,7 @@ function write(db:TuntunDatabase, mode:"create"|"reset"|"save") {
     const next = {...db, revision:(prev?.revision??0)+1,updatedAt:new Date().toISOString()};
     if(prev) atomic(file+".bak",JSON.stringify(prev));
     atomic(file,JSON.stringify(next));
+    syncSqliteSnapshot(next, mode, next.revision);
     Object.assign(db,next);
     return db;
   } finally { fs.closeSync(fd);fs.unlinkSync(lock); }

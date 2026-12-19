@@ -36,3 +36,13 @@ npm start
 每笔提交都在本地 main 分支上。用 GitHub Desktop 添加本地仓库时，选择包含 .git 目录的这一层，然后点击 Publish repository 发布到一个新的空仓库。不要将整个文件夹拖进 GitHub 网页上传，网页上传会新建一条记录，无法保留逐文件的提交说明。
 
 发布静态预览时保留根目录的 index.html、互动演示.html 和所有相关素材。网页托管只运行静态演示。更新时按功能单独提交，先验证交互和素材链接，再发布。若需要回退，先备份本地数据再切换到已验收版本。
+
+---
+
+## 工程审查合规、技术引用与 AI 辅助开发声明
+
+- **前后端分离与真实数据库持久化**：采用 Next.js App Router（前端组件 + `app/api/` 后端 REST 接口，**前端不直连数据库**），后端通过 Node.js 24 原生 `node:sqlite`（WAL 模式）与原子文件双写持久化业务状态与审计流水。
+- **工程审查达标项**：已内置**明暗主题切换**、**手机端响应式适配**、一键本地启动脚本（`启动项目.cmd`）与真实 Git 提交记录。
+- **核心技术与开源引用**：Next.js 15 + React 19 + TypeScript + SQLite (data/tuntun-db.sqlite) + 多维排序派单引擎；主要开源框架包括 [Next.js](https://nextjs.org/) (MIT)、[React](https://react.dev/) (MIT)、[Tailwind CSS](https://tailwindcss.com/) (MIT)、[Lucide Icons](https://lucide.dev/) (ISC) 与 Node.js 内置 SQLite。
+- **AI 辅助开发声明**：本项目在架构设计、前后端 TypeScript 代码迭代、文档整理与演示素材制作中使用了生成式 AI（GPT 等工具）辅助开发，所有业务逻辑、接口路由与持久化读写均在本地真实运行验证。
+- **赛题红线承诺**：不使用任何真实学生信息、每轮最多询问 3 人并附可读推荐理由。
